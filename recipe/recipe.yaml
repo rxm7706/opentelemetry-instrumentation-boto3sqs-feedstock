@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "0.64b0"
+  version: "0.67b1"
 
 package:
   name: opentelemetry-instrumentation-boto3sqs
@@ -10,9 +10,8 @@ package:
 
 source:
   url: 
-    https://pypi.org/packages/source/o/opentelemetry-instrumentation-boto3sqs/opentelemetry_instrumentation_boto3sqs-${{
-    version }}.tar.gz
-  sha256: 35dbf801f8921c65ce40b917f2e9e32cffd3538c10d9498ad0ee672c5909720f
+    https://files.pythonhosted.org/packages/source/o/opentelemetry-instrumentation-boto3sqs/opentelemetry_instrumentation_boto3sqs-${{ version }}.tar.gz
+  sha256: 8f7d8f2576b76b588247dd03d4845f56c7fab4ce74d78725f83059e999ec995c
 
 build:
   number: 0
@@ -25,11 +24,11 @@ requirements:
     - pip
     - hatchling
   run:
-    - python >=${{ python_min }},<4.0
-    - opentelemetry-api >=1.12,<2.dev0
-    - opentelemetry-instrumentation ==${{ version }}
-    - opentelemetry-semantic-conventions ==${{ version }}
-    - wrapt >=1.0.0,<3.0.0
+    - python >=${{ python_min }}
+    - opentelemetry-api ~=1.12
+    - opentelemetry-instrumentation ==0.67b1
+    - opentelemetry-semantic-conventions ==0.67b1
+    - wrapt <3.0.0,>=1.0.0
     - boto3 >=1.0.0,<2.0.0
 
 tests:
